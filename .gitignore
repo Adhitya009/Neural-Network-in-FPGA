@@ -1,0 +1,8 @@
+# Vivado build artifacts
+vivado/nn_proj/
+*.jou
+*.log
+.Xil/
+*.str
+*.out
+*.vcd

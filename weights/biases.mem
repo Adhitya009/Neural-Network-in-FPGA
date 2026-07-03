@@ -1,0 +1,13 @@
+// hidden biases (8)
+00a1
+011c
+014c
+ffbd
+003e
+ffc0
+ff52
+ff3d
+// output biases (3)
+ffda
+0100
+ff74

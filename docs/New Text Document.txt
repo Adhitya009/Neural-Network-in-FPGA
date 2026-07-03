@@ -1,0 +1,20 @@
+What's inside (structured as Objective → Approach → Result)
+One-line pitch + 30-second summary — memorizable spoken answers for "tell me about this project."
+Objective — why run a NN in FPGA logic vs. software (fixed datapath, cheap integer math).
+Approach — the full pipeline explained at interview depth:
+Training + Q8 quantization (the ×256 idea)
+Fixed-point format (why Q8 → Q16 → shift right 8)
+The MAC neuron, ReLU, and the USE_RELU reuse trick
+Layer / FSM top-level / board wrapper
+The three-way verification story
+Vivado synthesis-to-bitstream flow
+Results — 100% float & quantized accuracy, 10/10 RTL vectors, and how to read the LUT%/WNS metrics.
+Resume bullet points — 4 ready-to-paste, quantified, tool-named bullets.
+Interview Q&A — 12 likely questions with strong answers (fixed-point rationale, why streaming, why no ReLU on output, softmax↔argmax equivalence, the sign-extension bug, scaling to bigger nets, what LUT%/WNS mean, etc.).
+Key facts to anchor on
+What: 4→8(ReLU)→3 Iris classifier, pure Verilog RTL, Xilinx Artix-7 (Basys3), 16-bit Q8 fixed-point.
+How: streaming MAC neuron (1 mult/neuron) → parallel layer → 6-state FSM → argmax; weights trained in Python, loaded via $readmemh.
+Result: 100% accuracy, zero loss from quantization, bit-exact software-vs-hardware match (10/10), synth→bitstream automated.
+Your strongest talking point (interviewers love it): "I verified the hardware bit-for-bit with a cycle-accurate Python model of the RTL, which caught a signed-vs-unsigned bug — signedness is explicit in Verilog." That shows real hardware maturity.
+
+Want me to also produce a one-page printable "cheat sheet" version, or export the main report.md to PDF the same way for your actual submission?
